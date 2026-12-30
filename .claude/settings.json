@@ -1,0 +1,22 @@
+{
+  "$schema": "https://json.schemastore.org/claude-code-settings.json",
+  "permissions": {
+    "deny": [
+      "Read(**/.env)",
+      "Read(**/.env.prod)",
+      "Read(**/.env.staging)",
+      "Read(**/dev-keys/*.key)",
+      "Bash(make prod*)",
+      "Bash(make staging*)",
+      "Bash(git push * main)",
+      "Bash(git push * *:main)",
+      "Bash(git push --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * --force*)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(gh pr merge *)",
+      "Bash(gh workflow run *)"
+    ]
+  }
+}

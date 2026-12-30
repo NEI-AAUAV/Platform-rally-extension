@@ -4,6 +4,10 @@ This guide provides a high-level overview of how to run tests for both the backe
 
 ## Quick Start: Running All Tests
 
+`make check` runs the quick checks without Docker, and `make verify` adds the Postgres and mocked
+browser tests on a throwaway database. Use them for everyday work. The script below runs the two
+unit suites with coverage.
+
 The most straightforward way to run all backend and frontend tests is to use the provided shell script from the repository root.
 
 ```bash

@@ -9,6 +9,7 @@ from unittest.mock import patch
 import pytest
 import pytest_asyncio
 from fastapi.testclient import TestClient
+from redis.backoff import ExponentialWithJitterBackoff
 from sqlalchemy import text
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.ext.asyncio import (
@@ -44,6 +45,10 @@ from app.models import (  # noqa: F401
     User,
 )
 from app.models.base import Base
+
+# The suite runs without Redis, and the client sleeps between its ten connection
+# retries: 2 to 5 s for every score or login. Keep the retries, drop the sleep.
+ExponentialWithJitterBackoff.compute = lambda *_: 0
 
 # Test database setup — async SQLite (aiosqlite). A single shared file lets the
 # get_db override and the db fixtures see each other's committed data.

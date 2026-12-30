@@ -24,6 +24,12 @@ rally/
         └── stores/     # Zustand state
 ```
 
+## Contributing
+
+Run `make doctor` to see what your machine is missing, `make setup` to install the rest, and
+`make check` before every commit. [docs/workflow.md](docs/workflow.md) explains how a change goes
+from issue to release, and [AGENTS.md](AGENTS.md) holds the rules for coding agents.
+
 ## Local Setup
 
 Copy `.env.example` to `.env` and fill in the OIDC, database, and secret values first.

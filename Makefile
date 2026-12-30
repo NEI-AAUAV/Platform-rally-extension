@@ -1,4 +1,4 @@
-.PHONY: help dev dev-backend dev-db dev-down dev-build dev-logs dev-restart dev-clean dev-ps demo web-dev web-build prod prod-pull prod-build prod-down prod-logs staging staging-pull staging-down staging-logs test test-backend test-web test-smoke test-smoke-down load-test load-test-down lock
+.PHONY: help doctor setup check verify worktree dev dev-backend dev-db dev-down dev-build dev-logs dev-restart dev-clean dev-ps demo web-dev web-build prod prod-pull prod-build prod-down prod-logs staging staging-pull staging-down staging-logs test test-backend test-web test-smoke test-smoke-down load-test load-test-down lock
 
 DEV_COMPOSE     := docker compose --project-name nei-rally-dev -f compose.yml --env-file .env
 PROD_COMPOSE    := docker compose --project-name nei-rally-prod -f deploy/docker-compose.prod.yaml --env-file .env.prod
@@ -9,6 +9,13 @@ PROFILE         ?= load
 
 help:
 	@echo "Available commands:"
+	@echo ""
+	@echo "Every change:"
+	@echo "  make doctor       - Say what is missing on this machine"
+	@echo "  make setup        - Install packages, the test browser and the git hook"
+	@echo "  make check        - Lint, types, layers, API contract, unit tests (before every commit)"
+	@echo "  make verify       - check + Postgres tests + mocked browser tests (before review)"
+	@echo "  make worktree NAME=my-change - New branch from main in its own folder"
 	@echo ""
 	@echo "Development Environment:"
 	@echo "  make dev          - Start all services (DB, API, WebApp, proxy)"
@@ -48,6 +55,30 @@ help:
 	@echo ""
 	@echo "Misc:"
 	@echo "  make lock         - Regenerate api-rally poetry.lock"
+
+## --- Every change
+
+doctor:
+	@scripts/doctor.sh
+
+setup:
+	cd api-rally && poetry install --no-interaction --no-root --with dev
+	cd web-rally && pnpm install --frozen-lockfile --ignore-scripts
+	cd web-rally && pnpm run generate-client
+	cd web-rally && pnpm exec playwright install chromium
+	@scripts/install-hooks.sh
+
+check:
+	@scripts/check.sh
+
+verify:
+	@scripts/verify.sh
+
+worktree:
+	@test -n "$(NAME)" || { echo "usage: make worktree NAME=my-change"; exit 1; }
+	git fetch origin main
+	git worktree add --no-track -b $(NAME) ../rally-$(notdir $(NAME)) origin/main
+	@echo "Now: cd ../rally-$(notdir $(NAME)) && make setup"
 
 ## --- Development Environment
 
