@@ -53,3 +53,8 @@ test-results.xml
 
 # k6 load-test output
 loadtest/results/
+
+# Claude Code: shared settings, agents and skills are committed; personal ones are not
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md

@@ -1,0 +1,36 @@
+name: Task
+description: A bug or a change, written so that a person or an agent can pick it up
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem
+      description: What is wrong or missing, and who it affects. For a bug, how to reproduce it.
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: Acceptance criteria
+      description: Things a test or a person can check. How do we know it is done?
+      placeholder: |
+        - [ ] A team that ...
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: Out of scope
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Risk level
+      description: See docs/workflow.md
+      options:
+        - Not sure
+        - R0 - docs or wording
+        - R1 - one area
+        - R2 - new endpoint, additive migration, API and web
+        - R3 - access, participant data, scoring, data loss, deploy
+    validations:
+      required: true
