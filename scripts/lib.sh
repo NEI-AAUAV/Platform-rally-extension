@@ -29,7 +29,7 @@ finish_steps() { # wait for every step, then show why any of them failed
   done
   STEP_NAMES=()
   STEP_PIDS=()
-  [ ${#failed[@]} -eq 0 ] && return 0
+  [[ ${#failed[@]} -eq 0 ]] && return 0
   for name in "${failed[@]}"; do
     echo
     echo "===== $name (last 60 lines of $LOGS/$name.log)"

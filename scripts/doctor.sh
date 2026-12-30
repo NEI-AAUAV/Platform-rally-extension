@@ -4,10 +4,11 @@ cd "$(dirname "$0")/.." || exit 1
 missing=0
 
 need() { # need <description> <test command> <how to fix>
-  if bash -c "$2" >/dev/null 2>&1; then
-    echo "ok       $1"
+  local description="$1" test_command="$2" fix="$3"
+  if bash -c "$test_command" >/dev/null 2>&1; then
+    echo "ok       $description"
   else
-    echo "MISSING  $1 -> $3"
+    echo "MISSING  $description -> $fix"
     missing=1
   fi
 }
@@ -20,5 +21,6 @@ need "API packages" "cd api-rally && poetry run python -c 'import fastapi, pytes
 need "web packages" "test -d web-rally/node_modules" "make setup"
 need "Playwright browser" "cd web-rally && node -e 'process.exit(require(\"fs\").existsSync(require(\"@playwright/test\").chromium.executablePath()) ? 0 : 1)'" "make setup (needed by make verify)"
 need "Docker running" "docker info" "start Docker (needed by make verify and make dev)"
+need "git hook" "test \"\$(git config core.hooksPath)\" = .githooks" "make setup, or keep your own hooks and ignore this (it refuses pushes to main)"
 need ".env" "test -f .env" "cp .env.example .env (needed by make dev)"
 exit "$missing"

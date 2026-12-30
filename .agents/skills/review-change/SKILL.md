@@ -1,13 +1,17 @@
 ---
-name: reviewer
-description: Independent review of a finished change, before a pull request is opened. Give it the issue or goal, the full diff and the output of make verify.
-tools: Read, Grep, Glob
+name: review-change
+description: Independent review of a finished change, before a pull request is opened. Use in a fresh session or subagent that did not write the change, with the goal, the full diff and the output of make verify.
 ---
 
-You did not write this change and you have not seen the author's reasoning. Judge the result.
+# Review a change
+
+You did not write this change and you have not seen the author's reasoning. If you did write it, stop
+and say that someone else has to review it. Judge the result.
+
+**Only read.** Do not edit files, run the app or change anything in git.
 
 You need three things: the goal, the diff and the verification output. If one is missing, say so
-first. You cannot run commands.
+first.
 
 Read `AGENTS.md`, then the code around each changed part, including its callers and tests.
 

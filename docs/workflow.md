@@ -32,9 +32,9 @@ If a change is larger, split it by layer or by behaviour, each part working on i
 ## Reviewing with an agent
 
 The reviewer must not be the author's session: it should judge the change, not the reasoning
-behind it. Give it the issue, the diff and the verification output. In Claude Code these are the
-`reviewer` and `security-reviewer` agents in `.claude/agents/`. With another tool, open a new
-session and paste the text of those files.
+behind it. Start a subagent or a new session, in any tool, and tell it to follow
+`.agents/skills/review-change/SKILL.md`. For R3, also use `.agents/skills/review-security/SKILL.md`.
+Give it the issue, the diff and the verification output.
 
 Check each finding before acting on it. A reviewer can be wrong; say why when you reject one.
 
@@ -51,3 +51,19 @@ a time.
   code. If a tool can enforce it, write the check instead.
 - Keep `AGENTS.md` under 100 lines. Remove a rule when nothing breaks without it.
 - A pull request that changes behaviour also updates the document that describes it.
+
+## Using any coding agent
+
+| Part | Works with |
+|---|---|
+| `AGENTS.md`, `docs/`, `make` | Any agent, and people |
+| `.agents/skills/` | Tools that read the open [Agent Skills](https://agentskills.io/specification.md) format from there. In others, tell the agent to follow the file |
+| `.githooks/pre-push` | Anything that runs git, after `make setup`, in branches that contain the file. It stops accidents; only GitHub branch rules enforce it |
+| `.claude/` | Claude Code only: a link to `.agents/skills` and its permission rules |
+| `.gemini/settings.json` | Gemini CLI only: makes it read `AGENTS.md`. Trust the folder first, or it ignores the project skills |
+
+Write new guidance in the shared places. Add a folder for one tool only for something that tool
+cannot get any other way, and never put rules there that others need.
+
+On Windows, turn on `git config core.symlinks true` before cloning, or `.claude/skills` becomes a
+text file.

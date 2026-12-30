@@ -11,7 +11,7 @@ export TEAM_JWT_SECRET_KEY="${TEAM_JWT_SECRET_KEY:-test_secret}"
 before="$(cksum <web-rally/openapi.json)"
 step openapi api-rally poetry run python scripts/generate_openapi.py
 finish_steps
-if [ "$before" != "$(cksum <web-rally/openapi.json)" ]; then
+if [[ "$before" != "$(cksum <web-rally/openapi.json)" ]]; then
   echo "FAIL  web-rally/openapi.json did not match the API. It was regenerated: review and commit it."
   exit 1
 fi

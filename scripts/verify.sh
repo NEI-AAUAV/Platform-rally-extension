@@ -18,7 +18,7 @@ docker run -d --rm --name "$container" --tmpfs /var/lib/postgresql/data \
   -c max_connections=300 >/dev/null
 for attempt in $(seq 1 60); do
   docker exec "$container" pg_isready -q -h 127.0.0.1 -U postgres 2>/dev/null && break
-  [ "$attempt" -lt 60 ] || { echo "FAIL  Postgres did not start in 60 s"; exit 1; }
+  [[ "$attempt" -lt 60 ]] || { echo "FAIL  Postgres did not start in 60 s"; exit 1; }
   sleep 1
 done
 docker exec "$container" psql -qU postgres -c 'CREATE DATABASE rally_test'
@@ -35,13 +35,13 @@ step api-all api-rally env POSTGRES_SERVER=127.0.0.1 POSTGRES_PORT="$port" \
 # Screenshots are compared on Linux only: that is what CI renders, and fonts
 # differ between systems.
 skip_visual=""
-[ "$(uname)" = Linux ] || skip_visual="--grep-invert='visual regression'"
+[[ "$(uname)" == Linux ]] || skip_visual="--grep-invert='visual regression'"
 step web-e2e web-rally env CI=true bash -c \
   "pnpm run build && pnpm run test:e2e --project=chromium --project=mobile \
    --reporter=line --workers=${E2E_WORKERS:-6} $skip_visual"
 finish_steps
 
 echo "verify passed: $(tail -n 1 "$LOGS/api-all.log")"
-[ -z "$skip_visual" ] || echo "Not run: screenshot comparison (Linux only; CI runs it)."
+[[ -z "$skip_visual" ]] || echo "Not run: screenshot comparison (Linux only; CI runs it)."
 echo "Not run: coverage floors (CI enforces them; see .github/workflows/tests.yml)."
 echo "Not run: fullstack browser suite (see web-rally/tests/e2e-fullstack/README.md)."

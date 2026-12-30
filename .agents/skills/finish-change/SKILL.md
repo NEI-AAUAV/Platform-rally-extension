@@ -9,8 +9,10 @@ description: Verify, review and summarise a finished change in this repository. 
    what and why; a skipped check did not pass.
 2. For a visible change, open the app and look at it at phone size.
 3. Read the whole diff against `main` yourself. Remove debug code and unrelated edits.
-4. Ask the `reviewer` agent for a review. Give it the goal, the diff and the output of step 1, not
-   your reasoning. For R3, also ask `security-reviewer`.
+4. Get an independent review. Start a subagent, or ask the user to open a new session, and have it
+   follow `.agents/skills/review-change/SKILL.md`. Give it the goal, the diff and the output of
+   step 1, not your reasoning. For R3, do the same with `.agents/skills/review-security/SKILL.md`.
+   Do not review your own change in this session and call it independent.
 5. Check each finding in the code. Fix the real ones and run `make verify` again. Say why you
    reject the others.
 6. Update the documents that describe what changed. For a planned change, move the plan to

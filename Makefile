@@ -12,7 +12,7 @@ help:
 	@echo ""
 	@echo "Every change:"
 	@echo "  make doctor       - Say what is missing on this machine"
-	@echo "  make setup        - Install API and web packages and the test browser"
+	@echo "  make setup        - Install packages, the test browser and the git hook"
 	@echo "  make check        - Lint, types, layers, API contract, unit tests (before every commit)"
 	@echo "  make verify       - check + Postgres tests + mocked browser tests (before review)"
 	@echo "  make worktree NAME=my-change - New branch from main in its own folder"
@@ -66,6 +66,7 @@ setup:
 	cd web-rally && pnpm install --frozen-lockfile --ignore-scripts
 	cd web-rally && pnpm run generate-client
 	cd web-rally && pnpm exec playwright install chromium
+	@scripts/install-hooks.sh
 
 check:
 	@scripts/check.sh
